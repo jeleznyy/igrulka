@@ -1,0 +1,121 @@
+*{box-sizing:border-box}
+:root{font:16px "Bahnschrift","Arial",sans-serif;color:#f1ede4;background:#111312;color-scheme:dark;--ink:#131511;--text:#f1ede4;--muted:#a9aaa1;--accent:#ffa65f;--line:#ffffff26;--panel:#1a1c19}
+body{margin:0;overflow:hidden;user-select:none}
+[hidden]{display:none!important}
+button,select,input{font:inherit}
+button{color:inherit;cursor:pointer;border:1px solid var(--line);background:#ffffff08;padding:10px 18px;font-weight:600;transition:background .16s,border-color .16s,color .16s}
+button:hover{background:#ffffff1a;border-color:#ffffff60}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.primary:hover{background:#ffc08c;border-color:#ffc08c}
+kbd{display:inline-grid;place-items:center;min-width:24px;padding:3px 6px;border:1px solid #ffffff50;border-radius:4px;background:#ffffff13;color:var(--text);font:700 12px "Bahnschrift",sans-serif;line-height:1.15}
+.screen,#view,#shade,#injury,#flash{position:fixed;inset:0}
+#view{background:#0b0c0c}
+#view canvas{display:block;width:100%;height:100%;object-fit:contain}
+#shade,#injury,#flash{pointer-events:none}
+#shade{background:radial-gradient(ellipse at 50% 45%,transparent 42%,#06090c85 91%),linear-gradient(180deg,#0e121743 0%,transparent 22%,transparent 73%,#080d13aa);opacity:.85}
+#injury{background:radial-gradient(ellipse at 50% 46%,#49171915 15%,#961f2291 64%,#21040aee 100%);opacity:0}
+#flash{background:#a5d7ff;opacity:0;mix-blend-mode:screen}
+#menu{display:flex;flex-direction:column;padding:clamp(23px,3.8vh,48px) clamp(36px,6.1vw,122px) clamp(28px,5.1vh,66px);background:#141817;isolation:isolate}
+#menu::before,#menu::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#menu::before{background:radial-gradient(ellipse at 75% 38%,#3b4c4a,transparent 58%),url('/art/hero.webp') center 53%/cover no-repeat;background-blend-mode:soft-light,normal}
+#menu::after{background:linear-gradient(90deg,#0e1212f6 1%,#0d1111cc 26%,#0b11112a 70%),linear-gradient(0deg,#101312 1%,#101312df 14%,transparent 54%,#1215133d)}
+.menu-bar,.menu-actions,.brand,.eyebrow,.modes-heading,.hud-head,.hud-title,.hud-right,.buttons,.settings-head,.tabs,.settings-footer{display:flex;align-items:center}
+.menu-bar{justify-content:space-between}
+.menu-actions{gap:9px}
+.menu-actions button{background:#101413a6;border-color:#f1ede440;padding:10px 16px}
+.menu-actions button:hover{background:#333b34}
+.brand{gap:11px;font-size:13px;font-weight:800;letter-spacing:.18em}
+.brand-mark{width:26px;height:26px;flex:none;background:var(--accent);clip-path:polygon(47% 3%,92% 3%,65% 35%,100% 35%,46% 97%,59% 55%,23% 55%)}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(14px,4vh,60px) 0}
+.eyebrow{gap:9px;color:#d4cab9;font-size:11px;letter-spacing:.19em;font-weight:700}
+.eyebrow>span{display:inline-block;width:19px;height:2px;background:var(--accent)}
+.hero h1{font:900 clamp(72px,min(12.4vw,16.3vh),166px)/.8 "Arial Black","Bahnschrift",sans-serif;letter-spacing:-.085em;margin:19px 0 15px -6px;text-shadow:0 12px 40px #090a0a60}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:13px 0 0;color:#e3ddcf;font-size:clamp(14px,1.3vw,20px)}
+.modes-heading{gap:19px;max-width:1230px;margin-bottom:12px}
+.modes-heading h2{flex:none;margin:0;font-size:clamp(13px,1.25vw,17px)}
+.modes-heading span{width:100%;height:1px;background:#ffffff26}
+.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1230px}
+.mode{--mode:#ffa65f;position:relative;text-align:left;overflow:hidden;min-height:clamp(95px,15vh,185px);padding:clamp(12px,2.1vh,23px) clamp(13px,1.6vw,23px);display:flex;align-items:flex-start;justify-content:flex-end;flex-direction:column;gap:4px;border:1px solid #ffffff3b;background:linear-gradient(110deg,#161a18ec,#232824ac);box-shadow:inset 0 2px var(--mode)}
+.mode.train{--mode:#9ed2ee}
+.mode.bike{--mode:#c2da87}
+.mode:hover{background:linear-gradient(110deg,#2c3029,#343c36d9);border-color:var(--mode)}
+.mode-num{margin-bottom:auto;color:var(--mode);font:600 11px/1.2 "Consolas",monospace;letter-spacing:.12em}
+.mode strong{font-size:clamp(16px,2.25vw,35px);line-height:1}
+.mode small{font-size:clamp(10px,1vw,14px);color:#c6c7bc;font-weight:400}
+.mode-arrow{position:absolute;top:15px;right:17px;font-size:22px;line-height:1;color:var(--mode)}
+#hud,#cutscene{pointer-events:none}
+#hud button,#cutscene button{pointer-events:auto}
+.hud-head{position:absolute;inset:0 0 auto;justify-content:space-between;padding:27px clamp(23px,4vw,68px);align-items:flex-start}
+.hud-title{gap:12px}
+#hud-mode{font-size:22px;font-weight:800;text-shadow:0 3px 8px #000b}
+#hud-place{margin-top:3px;color:#d3d9d4;font-size:12px;text-shadow:0 1px 5px #000}
+.hud-right{gap:10px}
+#run-time,#pause{font:700 17px "Consolas",monospace;background:#0d1217be;border:1px solid #ffffff29;padding:8px 11px}
+#center-dot{position:absolute;inset:50% auto auto 50%;width:4px;height:4px;border-radius:50%;background:#ffffff84;box-shadow:0 0 5px #000}
+body.riding #center-dot{display:none}
+#intro{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:11px;width:max-content;max-width:90%}
+.intro-kicker{font-size:11px;letter-spacing:.22em;text-shadow:0 1px 8px #000;font-weight:700}
+#board{display:flex;align-items:center;gap:12px;background:#101512e8;border-color:#ffffff6c;font-size:20px;padding:13px 20px}
+#board:hover{background:#363c32}
+#intro>span{color:#e1ddd2;font-size:12px;text-shadow:0 1px 8px #000}
+#concentration{--status:#ffb071;position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);width:clamp(158px,25vh,220px);color:var(--text);filter:drop-shadow(0 3px 8px #06090f9e)}
+#concentration.hit{--status:#baffbd}
+#concentration.miss{--status:#ff7875}
+#dial{display:block;width:100%;height:auto}
+.dial-label{position:absolute;top:41%;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.dial-label kbd{font-size:14px;padding:4px 8px;border-color:#f3e8d66b;background:#141612}
+.dial-label span{font-size:9px;letter-spacing:.12em}
+#timing-feedback{position:absolute;top:-9px;width:100%;text-align:center;letter-spacing:.13em;font-size:12px;font-weight:800;color:var(--status);min-height:16px}
+.meter-label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;font-weight:700;margin:0 0 5px}
+#percent{font-family:"Consolas",monospace;color:var(--status)}
+#meter{height:6px;background:#111716d9;border:1px solid #e6dbbd59}
+#meter-fill{display:block;height:100%;width:100%;background:var(--status);box-shadow:0 0 9px var(--status);transform-origin:left}
+#actions,#now-playing{position:absolute;bottom:clamp(22px,5vh,52px);background:#101514d4;border:1px solid #ffffff38}
+#actions{right:clamp(23px,4vw,68px);padding:9px 13px;display:grid;gap:6px}
+#actions div{display:flex;align-items:center;gap:5px;font-size:13px}
+#actions span{margin-left:5px}
+#now-playing{left:clamp(23px,4vw,68px);display:flex;align-items:center;gap:12px;padding:10px 15px;max-width:34vw;transition:opacity .35s}
+#now-playing i{font-style:normal;color:var(--accent);font-size:23px}
+#now-playing span{display:block;font-size:9px;letter-spacing:.15em;color:#d4cab9;margin-bottom:4px}
+#now-playing strong{display:block;font-size:13px}
+#cutscene::before,#cutscene::after{content:"";position:absolute;left:0;right:0;height:clamp(13px,5vh,67px);background:#0b0c0c}
+#cutscene::before{top:0}
+#cutscene::after{bottom:0}
+.subtitle{position:absolute;inset:auto 10vw calc(5vh + 36px);text-align:center;text-shadow:0 2px 6px #000;color:#fff4e8}
+#cut-title{font-size:clamp(17px,2vw,28px);font-weight:750}
+#cut-text{font-size:clamp(12px,1.2vw,17px);margin:6px 0 0}
+#skip{position:absolute;right:4vw;top:calc(5vh + 14px);padding:6px 10px;background:#121313b5;font-size:12px}
+#skip kbd{margin-left:4px}
+.overlay{display:grid;place-items:center;background:#090c0a99;backdrop-filter:blur(8px);padding:3vh 5vw}
+#settings,#fatal{background:#0b0e0cbf}
+.dialog{background:var(--panel);border:1px solid #eee6d238;border-top:3px solid var(--accent);box-shadow:0 20px 85px #000b;padding:clamp(22px,4.2vw,51px);width:min(590px,100%)}
+.dialog h2{font-size:clamp(36px,5.6vw,74px);letter-spacing:-.05em;line-height:.96;margin:11px 0 12px}
+.dialog p{margin:0;color:#d2cfc0;line-height:1.55}
+.run-stats{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);margin:26px 0;padding:16px 0;gap:15px}
+.run-stats span{display:block;font-size:10px;letter-spacing:.14em;color:#b9b9ae;margin-bottom:4px}
+.run-stats strong{font:700 28px "Consolas",monospace;color:var(--accent)}
+.buttons{gap:9px}
+.pause-dialog{width:min(424px,100%)}
+.pause-buttons{display:grid;gap:8px;margin-top:27px}
+.settings-dialog{width:min(748px,100%);height:min(704px,90vh);display:flex;flex-direction:column;padding:0}
+.settings-head{justify-content:space-between;padding:22px 24px 12px}
+.settings-head h2{margin:0;font-size:clamp(27px,4vw,48px)}
+#settings-close{font-size:25px;line-height:1;padding:5px 11px}
+.tabs{gap:5px;padding:0 24px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted)}
+.tabs button.active{border-bottom-color:var(--accent);color:var(--text)}
+.settings-scroll{flex:1;min-height:0;overflow:auto;padding:3px 24px 16px;scrollbar-color:#55594f #20221e}
+.settings-scroll h3{margin:20px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:43px;padding:7px 0;border-bottom:1px solid #ffffff13;font-size:14px}
+.setting-row select{color:var(--text);width:min(51%,240px);background:#222620;border:1px solid var(--line);padding:6px 7px}
+.slider-control{width:min(55%,270px);display:flex;align-items:center;gap:8px}
+.slider-control input{width:100%;min-width:0;accent-color:var(--accent)}
+.slider-control output{width:49px;flex:none;text-align:right;font:600 13px "Consolas",monospace}
+.settings-footer{justify-content:flex-end;border-top:1px solid var(--line);gap:10px;padding:12px 24px}
+#settings-notice{margin-right:auto;font-size:13px;color:#c2da87}
+#fatal button{margin-top:17px}
+body.riding:not(.show-cursor),body.cinematic:not(.show-cursor){cursor:none}
+body.riding button:hover,body.cinematic button:hover{cursor:pointer}
+@media(max-height:600px){.hero h1{font-size:clamp(50px,14vh,100px);margin-top:14px}.hero p{margin-top:6px}.mode{min-height:76px}.hud-head{padding-top:12px}#actions,#now-playing{bottom:14px}}

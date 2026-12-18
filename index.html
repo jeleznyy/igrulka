@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <title>Сбой ритма</title>
+</head>
+<body>
+  <div id="view" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="injury" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+  <main id="menu" class="screen">
+    <header class="menu-bar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"></div>СБОЙ РИТМА</div>
+      <div class="menu-actions"><button data-open-settings>Настройки</button><button id="quit">Выход</button></div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow"><span></span> АРКАДА ОТ ПЕРВОГО ЛИЦА</div>
+      <h1>СБОЙ<br><em>РИТМА</em></h1>
+      <p>Поймай момент. Продержись дольше.</p>
+    </section>
+    <section class="modes" aria-label="Режимы игры">
+      <div class="modes-heading"><h2>Выбери режим</h2><span></span></div>
+      <div class="mode-grid">
+        <button class="mode bus" data-mode="bus"><span class="mode-num">01</span><strong>Запецинг</strong><small>За городским автобусом</small><span class="mode-arrow" aria-hidden="true">↗</span></button>
+        <button class="mode train" data-mode="train"><span class="mode-num">02</span><strong>Электричка</strong><small>На крыше вагона</small><span class="mode-arrow" aria-hidden="true">↗</span></button>
+        <button class="mode bike" data-mode="bike"><span class="mode-num">03</span><strong>Питбайк</strong><small>Стант и газява</small><span class="mode-arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+  <section id="hud" class="screen" hidden>
+    <div class="hud-head">
+      <div class="hud-title"><div class="brand-mark" aria-hidden="true"></div><div><div id="hud-mode"></div><div id="hud-place"></div></div></div>
+      <div class="hud-right"><time id="run-time">00:00</time><button id="pause" aria-label="Пауза">Ⅱ</button></div>
+    </div>
+    <div id="intro" hidden><div class="intro-kicker">ПРИГОТОВЬСЯ</div><button id="board"></button><span>Автостарт через <b id="intro-time"></b></span></div>
+    <div id="center-dot" aria-hidden="true"></div>
+    <div id="concentration" hidden>
+      <div id="timing-feedback" aria-live="polite"></div>
+      <canvas id="dial" width="428" height="428" aria-hidden="true"></canvas>
+      <div class="dial-label"><kbd>ЛКМ</kbd><span>В КРУГЕ</span></div>
+      <div class="meter-label"><span>КОНЦЕНТРАЦИЯ</span><strong id="percent">100%</strong></div>
+      <div id="meter" role="meter" aria-label="Концентрация" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="meter-fill"></span></div>
+    </div>
+    <div id="actions" hidden></div>
+    <div id="now-playing" hidden><i aria-hidden="true">♫</i><div><span>СЕЙЧАС ИГРАЕТ</span><strong></strong></div></div>
+  </section>
+  <section id="cutscene" class="screen" hidden>
+    <div class="subtitle"><div id="cut-title"></div><p id="cut-text"></p></div>
+    <button id="skip">Пропустить <kbd>Пробел</kbd></button>
+  </section>
+  <section id="results" class="screen overlay" hidden>
+    <div class="dialog results-dialog">
+      <div id="result-mode" class="eyebrow"><span></span><b></b></div>
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <div class="run-stats"><div><span>ВРЕМЯ ЗАЕЗДА</span><strong id="result-time"></strong></div><div><span>ПОПАДАНИЯ</span><strong id="result-hits"></strong></div></div>
+      <div class="buttons"><button class="primary" id="retry">Ещё раз</button><button id="result-menu">В меню</button></div>
+    </div>
+  </section>
+  <section id="paused" class="screen overlay" hidden>
+    <div class="dialog pause-dialog"><div class="eyebrow"><span></span> ЗАЕЗД ПРИОСТАНОВЛЕН</div><h2>Пауза</h2><div class="pause-buttons"><button class="primary" id="resume">Продолжить</button><button data-open-settings>Настройки</button><button id="pause-menu">В главное меню</button></div></div>
+  </section>
+  <section id="settings" class="screen overlay" hidden>
+    <div class="dialog settings-dialog">
+      <header class="settings-head"><h2>Настройки</h2><button id="settings-close" aria-label="Закрыть настройки">×</button></header>
+      <nav class="tabs" aria-label="Разделы настроек"><button data-tab="sound" class="active">Звук</button><button data-tab="graphics">Графика</button></nav>
+      <div class="settings-scroll">
+        <div id="sound-options"></div>
+        <div id="graphics-options" hidden></div>
+      </div>
+      <footer class="settings-footer"><div id="settings-notice" role="status"></div><button class="primary" id="apply">Принять изменения</button></footer>
+    </div>
+  </section>
+  <section id="fatal" class="screen overlay" hidden><div class="dialog"><h2>Ошибка запуска</h2><p></p><button id="fatal-quit">Выход</button></div></section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
